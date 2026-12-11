@@ -1,6 +1,6 @@
-package com.travelgod.main;
+package travelgod.main;
 
-import com.travelgod.vista.MenuPrincipal;
+import travelgod.vista.MenuPrincipal;
 
 /**
  * Clase principal del sistema.

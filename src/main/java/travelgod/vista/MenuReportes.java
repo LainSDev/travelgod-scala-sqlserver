@@ -1,7 +1,7 @@
-package com.travelgod.vista;
+package travelgod.vista;
 
-import com.travelgod.DAO.GestionPagos;
-import com.travelgod.DAO.GestionReservas;
+import travelgod.DAO.GestionPagos;
+import travelgod.DAO.GestionReservas;
 import com.travelgod.modelo.Pago;
 import com.travelgod.modelo.Reserva;
 import java.io.IOException;

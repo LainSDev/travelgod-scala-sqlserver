@@ -1,14 +1,14 @@
-package com.travelgod.vista;
+package travelgod.vista;
 
-import com.travelgod.DAO.GestionClientes;
-import com.travelgod.DAO.GestionPagos;
-import com.travelgod.DAO.GestionPaquetes;
-import com.travelgod.DAO.GestionReservas;
+import travelgod.DAO.GestionClientes;
+import travelgod.DAO.GestionPagos;
+import travelgod.DAO.GestionPaquetes;
+import travelgod.DAO.GestionReservas;
 import com.travelgod.modelo.Cliente;
 import com.travelgod.modelo.Pago;
 import com.travelgod.modelo.Paquete;
 import com.travelgod.modelo.Reserva;
-import com.travelgod.util.Validador;
+import travelgod.util.Validador;
 import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;

@@ -1,8 +1,8 @@
-package com.travelgod.vista;
+package travelgod.vista;
 
 import java.util.Scanner;
 
-import com.travelgod.DAO.GestionUsuarios;
+import travelgod.DAO.GestionUsuarios;
 
 /**
  * Menú Principal del sistema.

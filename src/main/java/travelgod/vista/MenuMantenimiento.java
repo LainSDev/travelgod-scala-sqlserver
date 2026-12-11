@@ -1,8 +1,8 @@
-package com.travelgod.vista;
+package travelgod.vista;
 
-import com.travelgod.DAO.GestionCategorias;
-import com.travelgod.DAO.GestionClientes;
-import com.travelgod.DAO.GestionPaquetes;
+import travelgod.DAO.GestionCategorias;
+import travelgod.DAO.GestionClientes;
+import travelgod.DAO.GestionPaquetes;
 import com.travelgod.modelo.Categoria;
 import com.travelgod.modelo.Cliente;
 import com.travelgod.modelo.Paquete;

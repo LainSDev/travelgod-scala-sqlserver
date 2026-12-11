@@ -1,4 +1,4 @@
-package com.travelgod.util;
+package travelgod.util;
 
 import java.io.File;
 
