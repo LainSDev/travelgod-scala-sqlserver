@@ -18,19 +18,21 @@ Aplicación de gestión para `travelgod` (categorías, clientes, paquetes, reser
 - `src/main/java/travelgod/util/`: validadores y utilidades de consola.
 - `src/main/resources/`: plantilla de configuración (`config.properties.example`). `config.properties` está ignorado en Git para proteger credenciales locales.
 - `src/test/java/`: pruebas unitarias con JUnit 5.
-- `database/`: script SQL (`script_travelgod.sql`) para crear la base de datos, tablas y datos de prueba en SQL Server.
+- `.env.example`: plantilla de variables de entorno sin credenciales reales (`.env` está ignorado en Git).
+- `db/`: esquema de base de datos (`schema.sql`) para crear tablas y datos de prueba en SQL Server.
 
 ## Cómo ejecutarlo en local
 1. **Preparar SQL Server:**
-   - Crea la base de datos ejecutando `database/script_travelgod.sql` en SSMS.
+   - Crea la base de datos ejecutando `db/schema.sql` en SSMS.
    - Verifica en **SQL Server Configuration Manager** que el servicio `SQL Server` esté en ejecución (**Running**) y que el protocolo **TCP/IP** esté habilitado (**Enabled**) escuchando en el puerto **1433**.
-2. **Configurar credenciales:**
+2. **Configurar credenciales y entorno:**
    - Copia `src/main/resources/config.properties.example` como `src/main/resources/config.properties` y completa tus datos locales:
      ```properties
      db.url=jdbc:sqlserver://localhost:1433;databaseName=TravelGodDB;encrypt=true;trustServerCertificate=true;
      db.user=TU_USUARIO
      db.password=TU_CONTRASEÑA
      ```
+   - Si utilizas variables de entorno, copia `.env.example` como `.env` y completa los valores correspondientes sin subir `.env` al repositorio.
 3. **Compilar y ejecutar:**
    - Desde NetBeans: abre el proyecto, ejecuta **Clean and Build** y corre `Principal.java`.
    - Desde consola:
