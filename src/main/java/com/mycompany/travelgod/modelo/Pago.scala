@@ -1,9 +1,16 @@
 package com.travelgod.modelo
 
+import scala.beans.BeanProperty
+
+/**
+ * Clase que representa un Pago.
+ */
 case class Pago(
-    id: String,
-    reservaId: String,
-    monto: Double,
-    metodoPago: String,
-    estado: String = "PAGADO"
-)
+    @BeanProperty var idPago: String,
+    @BeanProperty var idReserva: String,
+    @BeanProperty var fecha: String,
+    @BeanProperty var monto: Double,
+    @BeanProperty var metodoPago: String
+) {
+  def this() = this("", "", "", 0.0, "")
+}
