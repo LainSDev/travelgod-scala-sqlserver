@@ -1,6 +1,6 @@
-package com.travelgod.DAO;
+package travelgod.DAO;
 
-import com.travelgod.conexion.ConexionSQLServer;
+import travelgod.conexion.ConexionSQLServer;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

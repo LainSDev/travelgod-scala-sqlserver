@@ -11,6 +11,13 @@
 *.war
 *.log
 
-# Credenciales locales de SQL Server
+# Credenciales y configuración local de SQL Server
 src/main/resources/config.properties
 config.properties
+src/main/resources/db.properties
+db.properties
+.env
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

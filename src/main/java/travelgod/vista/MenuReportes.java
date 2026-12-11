@@ -2,9 +2,9 @@ package travelgod.vista;
 
 import travelgod.DAO.GestionPagos;
 import travelgod.DAO.GestionReservas;
-import com.travelgod.modelo.Pago;
-import com.travelgod.modelo.Reserva;
-import java.io.IOException;
+import travelgod.modelo.Pago;
+import travelgod.modelo.Reserva;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -22,8 +22,7 @@ public class MenuReportes {
         this.gestionReservas = new GestionReservas();
         this.gestionPagos = new GestionPagos();
     }
-//Puntero this que hace referencia asi mismo, gestionclienes= new gestion clientes
-    //Vista Menu reportes
+
     public void mostrar() {
         int opcion = 0;
         do {
@@ -32,7 +31,7 @@ public class MenuReportes {
             System.out.println("2. Listar Pagos");
             System.out.println("3. Volver");
             System.out.print("Seleccione: ");
-         //OPCIONES   
+
             try {
                 opcion = Integer.parseInt(scanner.nextLine());
                 switch (opcion) {
@@ -52,7 +51,7 @@ public class MenuReportes {
             }
         } while (opcion != 3);
     }
-//Array mantiene los datos almacenados en la var.reservas y usa la funcion de la clase gestionR para leer
+
     private void listarReservas() {
         System.out.println("\n[Listado de Reservas]");
         try {
@@ -69,7 +68,7 @@ public class MenuReportes {
                             r.getCantidadPersonas(), r.getMontoTotal(), r.getEstado());
                 }
             }
-        } catch (IOException e) {
+        } catch (SQLException e) {
             System.out.println("Error al leer reservas: " + e.getMessage());
         }
     }
@@ -89,7 +88,7 @@ public class MenuReportes {
                             p.getMonto(), p.getMetodoPago());
                 }
             }
-        } catch (IOException e) {
+        } catch (SQLException e) {
             System.out.println("Error al leer pagos: " + e.getMessage());
         }
     }

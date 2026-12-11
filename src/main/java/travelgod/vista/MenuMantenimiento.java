@@ -3,10 +3,11 @@ package travelgod.vista;
 import travelgod.DAO.GestionCategorias;
 import travelgod.DAO.GestionClientes;
 import travelgod.DAO.GestionPaquetes;
-import com.travelgod.modelo.Categoria;
-import com.travelgod.modelo.Cliente;
-import com.travelgod.modelo.Paquete;
-import java.io.IOException;
+import travelgod.modelo.Categoria;
+import travelgod.modelo.Cliente;
+import travelgod.modelo.Paquete;
+import travelgod.util.Validador;
+import java.sql.SQLException;
 import java.util.Scanner;
 
 /**
@@ -25,9 +26,7 @@ public class MenuMantenimiento {
         this.gestionCategorias = new GestionCategorias();
         this.gestionPaquetes = new GestionPaquetes();
     }
-//Puntero this que hace referencia asi mismo, gestionclienes= new gestion clientes
-    
-    //Menu de opciones
+
     public void mostrar() {
         int opcion = 0;
         do {
@@ -37,7 +36,7 @@ public class MenuMantenimiento {
             System.out.println("3. Gestionar Paquetes");
             System.out.println("4. Volver");
             System.out.print("Seleccione: ");
-            //Muestra las multiples opciones, da mensaje de error si no es valido
+
             try {
                 opcion = Integer.parseInt(scanner.nextLine());
                 switch (opcion) {
@@ -60,7 +59,7 @@ public class MenuMantenimiento {
             }
         } while (opcion != 4);
     }
-    //Sub menus y sus opciones
+
     // --- Sub menú CLIENTES ---
     private void subMenuClientes() {
         System.out.println("\n[Gestión de Clientes]");
@@ -85,14 +84,16 @@ public class MenuMantenimiento {
                 case "4":
                     eliminarCliente();
                     break;
+                default:
+                    System.out.println("Opción inválida.");
             }
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Error de base de datos: " + e.getMessage());
         }
     }
-//Métodos y uso de condicionales, toma funciones de la clase Gestion
-    private void registrarCliente() throws IOException {
-        System.out.println("DNI: ");
+
+    private void registrarCliente() throws SQLException {
+        System.out.print("DNI: ");
         String dni = scanner.nextLine();
         if (gestionClientes.buscar(dni) != null) {
             System.out.println("El cliente ya existe.");
@@ -104,17 +105,18 @@ public class MenuMantenimiento {
         System.out.println("Cliente registrado.");
     }
 
-    private void buscarCliente() throws IOException {
+    private void buscarCliente() throws SQLException {
         System.out.print("DNI a buscar: ");
         String dni = scanner.nextLine();
         Cliente c = gestionClientes.buscar(dni);
-        if (c != null)
+        if (c != null) {
             System.out.println("Encontrado: " + c.getNombres() + " " + c.getApellidos());
-        else
+        } else {
             System.out.println("No encontrado.");
+        }
     }
 
-    private void modificarCliente() throws IOException {
+    private void modificarCliente() throws SQLException {
         System.out.print("DNI a modificar: ");
         String dni = scanner.nextLine();
         Cliente c = gestionClientes.buscar(dni);
@@ -129,7 +131,7 @@ public class MenuMantenimiento {
         System.out.println("Cliente modificado.");
     }
 
-    private void eliminarCliente() throws IOException {
+    private void eliminarCliente() throws SQLException {
         System.out.print("DNI a eliminar: ");
         String dni = scanner.nextLine();
         gestionClientes.eliminar(dni);
@@ -153,11 +155,10 @@ public class MenuMantenimiento {
         String nac = scanner.nextLine();
         System.out.print("Pasaporte: ");
         String pas = scanner.nextLine();
-        //Devuelve/retorna parámetros para el constructor
         return new Cliente(dni, nom, ape, fec, dir, tel, cor, nac, pas);
     }
 
-    // --- Sub menu CATEGORIAS ---
+    // --- Sub menú CATEGORÍAS ---
     private void subMenuCategorias() {
         System.out.println("\n[Gestión de Categorías]");
         System.out.println("1. Registrar");
@@ -181,13 +182,15 @@ public class MenuMantenimiento {
                 case "4":
                     eliminarCategoria();
                     break;
+                default:
+                    System.out.println("Opción inválida.");
             }
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Error de base de datos: " + e.getMessage());
         }
     }
 
-    private void registrarCategoria() throws IOException {
+    private void registrarCategoria() throws SQLException {
         System.out.print("Código: ");
         String cod = scanner.nextLine();
         if (gestionCategorias.buscar(cod) != null) {
@@ -199,17 +202,18 @@ public class MenuMantenimiento {
         System.out.println("Categoría registrada.");
     }
 
-    private void buscarCategoria() throws IOException {
+    private void buscarCategoria() throws SQLException {
         System.out.print("Código: ");
         String cod = scanner.nextLine();
         Categoria c = gestionCategorias.buscar(cod);
-        if (c != null)
+        if (c != null) {
             System.out.println("Encontrada: " + c.getNombre());
-        else
+        } else {
             System.out.println("No encontrada.");
+        }
     }
 
-    private void modificarCategoria() throws IOException {
+    private void modificarCategoria() throws SQLException {
         System.out.print("Código a modificar: ");
         String cod = scanner.nextLine();
         if (gestionCategorias.buscar(cod) == null) {
@@ -221,7 +225,7 @@ public class MenuMantenimiento {
         System.out.println("Categoría modificada.");
     }
 
-    private void eliminarCategoria() throws IOException {
+    private void eliminarCategoria() throws SQLException {
         System.out.print("Código a eliminar: ");
         String cod = scanner.nextLine();
         gestionCategorias.eliminar(cod);
@@ -236,7 +240,7 @@ public class MenuMantenimiento {
         return new Categoria(codigo, nom, des);
     }
 
-    // --- PAQUETES ---
+    // --- Sub menú PAQUETES ---
     private void subMenuPaquetes() {
         System.out.println("\n[Gestión de Paquetes]");
         System.out.println("1. Registrar");
@@ -260,13 +264,15 @@ public class MenuMantenimiento {
                 case "4":
                     eliminarPaquete();
                     break;
+                default:
+                    System.out.println("Opción inválida.");
             }
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Error de base de datos: " + e.getMessage());
         }
     }
 
-    private void registrarPaquete() throws IOException {
+    private void registrarPaquete() throws SQLException {
         System.out.print("Código: ");
         String cod = scanner.nextLine();
         if (gestionPaquetes.buscar(cod) != null) {
@@ -274,21 +280,24 @@ public class MenuMantenimiento {
             return;
         }
         Paquete p = leerDatosPaquete(cod);
-        gestionPaquetes.crear(p);
-        System.out.println("Paquete registrado.");
+        if (p != null) {
+            gestionPaquetes.crear(p);
+            System.out.println("Paquete registrado.");
+        }
     }
 
-    private void buscarPaquete() throws IOException {
+    private void buscarPaquete() throws SQLException {
         System.out.print("Código: ");
         String cod = scanner.nextLine();
         Paquete p = gestionPaquetes.buscar(cod);
-        if (p != null)
+        if (p != null) {
             System.out.println("Encontrado: " + p.getNombre() + " - " + p.getDestino());
-        else
+        } else {
             System.out.println("No encontrado.");
+        }
     }
 
-    private void modificarPaquete() throws IOException {
+    private void modificarPaquete() throws SQLException {
         System.out.print("Código a modificar: ");
         String cod = scanner.nextLine();
         Paquete pAnt = gestionPaquetes.buscar(cod);
@@ -298,12 +307,14 @@ public class MenuMantenimiento {
         }
 
         Paquete p = leerDatosPaquete(cod);
-        p.setCupoActual(pAnt.getCupoActual()); // Mantener cupo actual
-        gestionPaquetes.modificar(p);
-        System.out.println("Paquete modificado.");
+        if (p != null) {
+            p.setCupoActual(pAnt.getCupoActual());
+            gestionPaquetes.modificar(p);
+            System.out.println("Paquete modificado.");
+        }
     }
 
-    private void eliminarPaquete() throws IOException {
+    private void eliminarPaquete() throws SQLException {
         System.out.print("Código a eliminar: ");
         String cod = scanner.nextLine();
         gestionPaquetes.eliminar(cod);
@@ -317,18 +328,39 @@ public class MenuMantenimiento {
         String cat = scanner.nextLine();
         System.out.print("Destino: ");
         String dest = scanner.nextLine();
+
         System.out.print("Duración (días): ");
-        int dur = Integer.parseInt(scanner.nextLine());
+        String durStr = scanner.nextLine();
+        if (!Validador.esEntero(durStr)) {
+            System.out.println("Error: Duración inválida.");
+            return null;
+        }
+        int dur = Integer.parseInt(durStr.trim());
+
         System.out.print("Incluye: ");
         String inc = scanner.nextLine();
+
         System.out.print("Precio: ");
-        double pre = Double.parseDouble(scanner.nextLine());
+        String preStr = scanner.nextLine();
+        if (!Validador.esNumero(preStr)) {
+            System.out.println("Error: Precio inválido.");
+            return null;
+        }
+        double pre = Double.parseDouble(preStr.trim());
+
         System.out.print("Cupo Máximo: ");
-        int cup = Integer.parseInt(scanner.nextLine());
+        String cupStr = scanner.nextLine();
+        if (!Validador.esEntero(cupStr)) {
+            System.out.println("Error: Cupo máximo inválido.");
+            return null;
+        }
+        int cup = Integer.parseInt(cupStr.trim());
+
         System.out.print("Fecha Salida: ");
         String fec = scanner.nextLine();
         System.out.print("Observaciones: ");
         String obs = scanner.nextLine();
+
         return new Paquete(codigo, nom, cat, dest, dur, inc, pre, cup, fec, obs, 0);
     }
 }

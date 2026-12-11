@@ -1,34 +1,41 @@
 package travelgod.util;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Clase utilitaria para el manejo de archivos de texto.
- * Encapsula la lógica de lectura y escritura.
+ * Clase utilitaria para lectura y escritura de archivos de texto/JSON/registro.
  */
 public class ArchivoUtil {
 
-    /**
-     * Lee todas las líneas de un archivo.
-     * 
-     * @param rutaArchivo Ruta del archivo a leer.
-     * @return Lista de Strings con las líneas del archivo.
-     * @throws IOException Si ocurre un error de lectura.
-     */
+    private static void asegurarDirectorioPadre(File archivo) {
+        File padre = archivo.getParentFile();
+        if (padre != null && !padre.exists()) {
+            padre.mkdirs();
+        }
+    }
+
     public static List<String> leerArchivo(String rutaArchivo) throws IOException {
         List<String> lineas = new ArrayList<>();
         File archivo = new File(rutaArchivo);
 
         if (!archivo.exists()) {
-            // Si no existe, intentamos crearlo vacío para evitar errores futuros
-            archivo.getParentFile().mkdirs();
+            asegurarDirectorioPadre(archivo);
             archivo.createNewFile();
             return lineas;
         }
 
-        try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
+        try (BufferedReader br = new BufferedReader(
+                new InputStreamReader(new FileInputStream(archivo), StandardCharsets.UTF_8))) {
             String linea;
             while ((linea = br.readLine()) != null) {
                 lineas.add(linea);
@@ -37,18 +44,12 @@ public class ArchivoUtil {
         return lineas;
     }
 
-    /**
-     * Escribe una lista de líneas en un archivo (sobrescribe todo).
-     * 
-     * @param rutaArchivo Ruta del archivo.
-     * @param lineas      Lista de líneas a escribir.
-     * @throws IOException Si ocurre un error de escritura.
-     */
     public static void escribirArchivo(String rutaArchivo, List<String> lineas) throws IOException {
         File archivo = new File(rutaArchivo);
-        archivo.getParentFile().mkdirs(); // Asegurar que el directorio exista
+        asegurarDirectorioPadre(archivo);
 
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(archivo))) {
+        try (BufferedWriter bw = new BufferedWriter(
+                new OutputStreamWriter(new FileOutputStream(archivo), StandardCharsets.UTF_8))) {
             for (String linea : lineas) {
                 bw.write(linea);
                 bw.newLine();
@@ -56,18 +57,12 @@ public class ArchivoUtil {
         }
     }
 
-    /**
-     * Agrega una línea al final de un archivo.
-     * 
-     * @param rutaArchivo Ruta del archivo.
-     * @param linea       Línea a agregar.
-     * @throws IOException Si ocurre un error de escritura.
-     */
     public static void agregarLinea(String rutaArchivo, String linea) throws IOException {
         File archivo = new File(rutaArchivo);
-        archivo.getParentFile().mkdirs();
+        asegurarDirectorioPadre(archivo);
 
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(archivo, true))) {
+        try (BufferedWriter bw = new BufferedWriter(
+                new OutputStreamWriter(new FileOutputStream(archivo, true), StandardCharsets.UTF_8))) {
             bw.write(linea);
             bw.newLine();
         }

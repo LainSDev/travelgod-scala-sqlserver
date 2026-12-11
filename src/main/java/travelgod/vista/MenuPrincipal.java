@@ -1,7 +1,6 @@
 package travelgod.vista;
 
 import java.util.Scanner;
-
 import travelgod.DAO.GestionUsuarios;
 
 /**
@@ -69,7 +68,6 @@ public class MenuPrincipal {
                         break;
                     case 3:
                         menuReportes.mostrar();
-                        // System.out.println("Reportes - En construcción");
                         break;
                     case 4:
                         System.out.println("Gracias por usar TravelGod.");

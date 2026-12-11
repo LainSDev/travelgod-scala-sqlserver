@@ -3,7 +3,7 @@ package travelgod.main;
 import travelgod.vista.MenuPrincipal;
 
 /**
- * Clase principal del sistema.
+ * Clase principal del sistema TravelGod.
  */
 public class Principal {
 

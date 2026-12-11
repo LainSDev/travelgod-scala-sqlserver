@@ -1,24 +1,16 @@
 package travelgod.util;
-
 import java.io.File;
-
 /**
- * Clase para definir constantes globales del sistema.
- * Define las rutas de los archivos y separadores.
+ * Constantes globales del sistema TravelGod.
  */
 public class Constantes {
 
-    // Directorio base para los archivos
-    public static final String DIRECTORIO_ARCHIVOS = "archivos";
+    // Directorio base para configuraciones y registros del sistema adaptativo
+    public static final String DIRECTORIO_SISTEMA = "config";
+    public static final String ARCHIVO_REGISTRO_ADAPTACION =
+            DIRECTORIO_SISTEMA + File.separator + "adaptacion_log.json";
 
-    // Nombres de archivos
-    public static final String ARCHIVO_USUARIOS = DIRECTORIO_ARCHIVOS + File.separator + "usuarios.txt";
-    public static final String ARCHIVO_CLIENTES = DIRECTORIO_ARCHIVOS + File.separator + "clientes.txt";
-    public static final String ARCHIVO_CATEGORIAS = DIRECTORIO_ARCHIVOS + File.separator + "categorias.txt";
-    public static final String ARCHIVO_PAQUETES = DIRECTORIO_ARCHIVOS + File.separator + "paquetes.txt";
-    public static final String ARCHIVO_RESERVAS = DIRECTORIO_ARCHIVOS + File.separator + "reservas.txt";
-    public static final String ARCHIVO_PAGOS = DIRECTORIO_ARCHIVOS + File.separator + "pagos.txt";
-
-    // Separador para archivos CSV
-    public static final String SEPARADOR = ",";
+    // Estados estándar de reserva
+    public static final String ESTADO_PENDIENTE = "Pendiente";
+    public static final String ESTADO_PAGADO = "Pagado";
 }

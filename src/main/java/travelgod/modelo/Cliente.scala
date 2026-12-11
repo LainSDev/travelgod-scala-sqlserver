@@ -1,4 +1,4 @@
-package com.travelgod.modelo
+package travelgod.modelo
 
 import scala.beans.BeanProperty
 

@@ -4,12 +4,12 @@ import travelgod.DAO.GestionClientes;
 import travelgod.DAO.GestionPagos;
 import travelgod.DAO.GestionPaquetes;
 import travelgod.DAO.GestionReservas;
-import com.travelgod.modelo.Cliente;
-import com.travelgod.modelo.Pago;
-import com.travelgod.modelo.Paquete;
-import com.travelgod.modelo.Reserva;
+import travelgod.modelo.Cliente;
+import travelgod.modelo.Pago;
+import travelgod.modelo.Paquete;
+import travelgod.modelo.Reserva;
 import travelgod.util.Validador;
-import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
 import java.util.UUID;
@@ -74,7 +74,6 @@ public class MenuProcesos {
                 return;
             }
 
-            // Mostrar paquetes disponibles
             System.out.println("\n--- Paquetes Disponibles ---");
             List<Paquete> paquetes = gestionPaquetes.leer();
             for (Paquete p : paquetes) {
@@ -98,7 +97,11 @@ public class MenuProcesos {
                 System.out.println("Error: Cantidad inválida.");
                 return;
             }
-            int cantidad = Integer.parseInt(cantStr);
+            int cantidad = Integer.parseInt(cantStr.trim());
+            if (cantidad <= 0) {
+                System.out.println("Error: La cantidad debe ser mayor a 0.");
+                return;
+            }
 
             if (paquete.getCupoActual() + cantidad > paquete.getCupoMaximo()) {
                 System.out.println("Error: No hay cupo suficiente. Cupo disponible: "
@@ -117,8 +120,8 @@ public class MenuProcesos {
             System.out.println("Detalle: " + paquete.getNombre() + " - " + paquete.getDestino() + " ("
                     + paquete.getDuracion() + " días)");
 
-        } catch (IOException e) {
-            System.out.println("Error al procesar reserva: " + e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Error al procesar reserva en base de datos: " + e.getMessage());
         }
     }
 
@@ -126,7 +129,6 @@ public class MenuProcesos {
         System.out.println("\n[Nuevo Pago]");
 
         try {
-            // 1. Buscar Cliente
             System.out.print("DNI Cliente: ");
             String dni = scanner.nextLine();
             Cliente cliente = gestionClientes.buscar(dni);
@@ -136,9 +138,8 @@ public class MenuProcesos {
             }
             System.out.println("Cliente: " + cliente.getNombres() + " " + cliente.getApellidos());
 
-            // 2. Mostrar Reservas Pendientes
             System.out.println("\n--- Reservas Pendientes ---");
-            List<Reserva> reservas = gestionReservas.leer(); // Debería filtrar, pero por simplicidad leemos todas
+            List<Reserva> reservas = gestionReservas.leer();
             boolean tienePendientes = false;
             for (Reserva r : reservas) {
                 if (r.getDniCliente().equals(dni) && "Pendiente".equalsIgnoreCase(r.getEstado())) {
@@ -155,7 +156,6 @@ public class MenuProcesos {
                 return;
             }
 
-            // 3. Seleccionar Reserva
             System.out.print("\nIngrese ID Reserva a pagar: ");
             String idReserva = scanner.nextLine();
             Reserva reserva = gestionReservas.buscar(idReserva);
@@ -170,10 +170,13 @@ public class MenuProcesos {
                 return;
             }
 
-            // Mostrar detalles completos antes de pagar
             Paquete paq = gestionPaquetes.buscar(reserva.getCodigoPaquete());
             System.out.println("\n--- Detalle del Pago ---");
-            System.out.println("Paquete: " + paq.getNombre() + " - " + paq.getDestino());
+            if (paq != null) {
+                System.out.println("Paquete: " + paq.getNombre() + " - " + paq.getDestino());
+            } else {
+                System.out.println("Paquete: " + reserva.getCodigoPaquete());
+            }
             System.out.println("Monto Total: S/" + reserva.getMontoTotal());
 
             System.out.print("Monto recibido: ");
@@ -182,7 +185,7 @@ public class MenuProcesos {
                 System.out.println("Error: Monto inválido.");
                 return;
             }
-            double monto = Double.parseDouble(montoStr);
+            double monto = Double.parseDouble(montoStr.trim());
 
             if (monto < reserva.getMontoTotal()) {
                 System.out.println("Error: El monto es insuficiente.");
@@ -201,8 +204,8 @@ public class MenuProcesos {
 
             System.out.println("Pago registrado con éxito. ID Pago: " + idPago);
 
-        } catch (IOException e) {
-            System.out.println("Error al procesar pago: " + e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Error al procesar pago en base de datos: " + e.getMessage());
         }
     }
 }
