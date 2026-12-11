@@ -1,0 +1,16 @@
+# Salidas de compilación y carpetas de Ant/NetBeans
+/target/
+/build/
+/dist/
+/bin/
+/nbproject/private/
+
+# Archivos compilados y logs
+*.class
+*.jar
+*.war
+*.log
+
+# Credenciales locales de SQL Server
+src/main/resources/config.properties
+config.properties
