@@ -4,6 +4,9 @@ import travelgod.DAO.GestionClientes;
 import travelgod.DAO.GestionPagos;
 import travelgod.DAO.GestionPaquetes;
 import travelgod.DAO.GestionReservas;
+import travelgod.adaptativo.api.ContextoAdaptacion;
+import travelgod.adaptativo.api.ResultadoEstrategia;
+import travelgod.adaptativo.core.SelectorAdaptativo;
 import travelgod.modelo.Cliente;
 import travelgod.modelo.Pago;
 import travelgod.modelo.Paquete;
@@ -15,7 +18,7 @@ import java.util.Scanner;
 import java.util.UUID;
 
 /**
- * Menú de Procesos (Reservas y Pagos).
+ * Menú de Procesos (Reservas, Pagos y Cotización Adaptativa).
  */
 public class MenuProcesos {
 
@@ -24,6 +27,7 @@ public class MenuProcesos {
     private GestionPagos gestionPagos;
     private GestionClientes gestionClientes;
     private GestionPaquetes gestionPaquetes;
+    private SelectorAdaptativo selectorAdaptativo;
 
     public MenuProcesos() {
         this.scanner = new Scanner(System.in);
@@ -31,6 +35,7 @@ public class MenuProcesos {
         this.gestionPagos = new GestionPagos();
         this.gestionClientes = new GestionClientes();
         this.gestionPaquetes = new GestionPaquetes();
+        this.selectorAdaptativo = new SelectorAdaptativo();
     }
 
     public void mostrar() {
@@ -39,7 +44,8 @@ public class MenuProcesos {
             System.out.println("\n--- PROCESOS ---");
             System.out.println("1. Registrar Reserva");
             System.out.println("2. Registrar Pago");
-            System.out.println("3. Volver");
+            System.out.println("3. Cotización / Simulación Adaptativa (Java + Scala + Reflection)");
+            System.out.println("4. Volver");
             System.out.print("Seleccione: ");
 
             try {
@@ -52,6 +58,9 @@ public class MenuProcesos {
                         registrarPago();
                         break;
                     case 3:
+                        ejecutarSimulacionAdaptativa();
+                        break;
+                    case 4:
                         break;
                     default:
                         System.out.println("Opción inválida.");
@@ -59,13 +68,15 @@ public class MenuProcesos {
             } catch (NumberFormatException e) {
                 System.out.println("Error: Ingrese un número.");
             }
-        } while (opcion != 3);
+        } while (opcion != 4);
     }
 
     private void registrarReserva() {
         System.out.println("\n[Nueva Reserva]");
 
         try {
+            long inicioMs = System.currentTimeMillis();
+
             System.out.print("DNI Cliente: ");
             String dni = scanner.nextLine();
             Cliente cliente = gestionClientes.buscar(dni);
@@ -109,19 +120,84 @@ public class MenuProcesos {
                 return;
             }
 
-            double montoTotal = paquete.getPrecio() * cantidad;
+            long latenciaMs = Math.max(1L, System.currentTimeMillis() - inicioMs);
+            double montoBase = paquete.getPrecio() * cantidad;
+
+            ContextoAdaptacion contexto = new ContextoAdaptacion(cantidad, latenciaMs);
+            ResultadoEstrategia<Double> resultado = selectorAdaptativo.resolver(contexto, montoBase);
+            double montoTotal = resultado.getValor();
+
             String idReserva = UUID.randomUUID().toString().substring(0, 8);
 
             Reserva reserva = new Reserva(idReserva, dni, codigoPaquete, cantidad, montoTotal, "Pendiente");
             gestionReservas.crear(reserva);
             gestionPaquetes.actualizarCupo(codigoPaquete, cantidad);
 
-            System.out.println("Reserva registrada con éxito. ID: " + idReserva + " | Monto: S/" + montoTotal);
+            System.out.println("Reserva registrada con éxito. ID: " + idReserva
+                    + " | Subtotal: S/" + montoBase
+                    + " | Monto Final: S/" + montoTotal
+                    + " | Estrategia: " + resultado.getEstrategiaId());
             System.out.println("Detalle: " + paquete.getNombre() + " - " + paquete.getDestino() + " ("
                     + paquete.getDuracion() + " días)");
 
         } catch (SQLException e) {
             System.out.println("Error al procesar reserva en base de datos: " + e.getMessage());
+        }
+    }
+
+    private void ejecutarSimulacionAdaptativa() {
+        System.out.println("\n--- COTIZACIÓN / SIMULACIÓN ADAPTATIVA ---");
+        System.out.println("1. Ejecutar los 3 escenarios automáticos");
+        System.out.println("2. Simular con valores manuales (cantidad de personas y latencia ms)");
+        System.out.print("Seleccione: ");
+
+        String opStr = scanner.nextLine();
+        if (!Validador.esEntero(opStr)) {
+            System.out.println("Error: Ingrese una opción válida.");
+            return;
+        }
+        int subOp = Integer.parseInt(opStr.trim());
+
+        if (subOp == 1) {
+            System.out.println("\n[Escenario 1: Operación estándar -> JAVA_SEGURA]");
+            selectorAdaptativo.resolver(new ContextoAdaptacion(2, 150L), 500.0);
+
+            System.out.println("\n[Escenario 2: Alta latencia -> JAVA_RAPIDA]");
+            selectorAdaptativo.resolver(new ContextoAdaptacion(2, 950L), 500.0);
+
+            System.out.println("\n[Escenario 3: Volumen alto -> SCALA_PRECISA]");
+            selectorAdaptativo.resolver(new ContextoAdaptacion(6, 200L), 1000.0);
+        } else if (subOp == 2) {
+            System.out.print("Monto base (S/): ");
+            String montoStr = scanner.nextLine();
+            if (!Validador.esNumero(montoStr)) {
+                System.out.println("Error: Monto inválido.");
+                return;
+            }
+            double monto = Double.parseDouble(montoStr.trim());
+
+            System.out.print("Cantidad de personas/elementos: ");
+            String cantStr = scanner.nextLine();
+            if (!Validador.esEntero(cantStr)) {
+                System.out.println("Error: Cantidad inválida.");
+                return;
+            }
+            int cantidad = Integer.parseInt(cantStr.trim());
+
+            System.out.print("Latencia simulada (ms): ");
+            String latStr = scanner.nextLine();
+            if (!Validador.esEntero(latStr)) {
+                System.out.println("Error: Latencia inválida.");
+                return;
+            }
+            long latencia = Long.parseLong(latStr.trim());
+
+            ResultadoEstrategia<Double> res = selectorAdaptativo.resolver(
+                    new ContextoAdaptacion(cantidad, latencia), monto);
+            System.out.println("Monto resultante: S/ " + res.getValor()
+                    + " | Estrategia aplicada: " + res.getEstrategiaId());
+        } else {
+            System.out.println("Opción inválida.");
         }
     }
 
