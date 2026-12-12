@@ -21,7 +21,7 @@ Aplicación de gestión para `travelgod` (categorías, clientes, paquetes, reser
 - `src/main/java/travelgod/adaptativo/plugins/java/`: estrategias en Java (`EstrategiaRapida.java`, `EstrategiaSegura.java`).
 - `src/main/java/travelgod/adaptativo/plugins/scala/`: estrategia en Scala 3 (`EstrategiaPrecisa.scala`).
 - `src/main/resources/`: plantilla de configuración (`config.properties.example`). `config.properties` está ignorado en Git para proteger credenciales locales.
-- `src/test/java/`: pruebas unitarias con JUnit 5 (`travelgod/adaptativo/SelectorAdaptativoTest.java` cubriendo los 3 escenarios).
+- `src/test/java/`: pruebas unitarias y de integración con JUnit 5 (`travelgod/adaptativo/SelectorAdaptativoTest.java` e `IntegracionAdaptativaTest.java`).
 - `.env.example`: plantilla de variables de entorno sin credenciales reales (`.env` está ignorado en Git).
 - `db/`: esquema de base de datos (`schema.sql`) para crear tablas y datos de prueba en SQL Server.
 
@@ -39,15 +39,15 @@ Aplicación de gestión para `travelgod` (categorías, clientes, paquetes, reser
    - Si utilizas variables de entorno, copia `.env.example` como `.env` y completa los valores correspondientes sin subir `.env` al repositorio.
 3. **Compilar, probar y ejecutar:**
    - Desde NetBeans: abre el proyecto, ejecuta **Clean and Build**, **Test** para correr JUnit 5 y ejecuta `Principal.java`.
-   - Desde consola:
+   - Desde consola (o usando el `mvn.cmd` incluido en NetBeans):
      ```bash
-     mvn clean compile
-     mvn test
+     mvn clean verify
      mvn exec:java -Dexec.mainClass="travelgod.main.Principal"
      ```
 
 ## Registro de avances
 - **Avance 1:** Migración inicial de Ant a Maven, reorganización de paquetes `travelgod.*` y preparación del entorno híbrido Java + Scala.
 - **Avance 2:** Configuración de compilación conjunta (`scala-maven-plugin` con Scala 3.3.4 y `release 21`), validación de login y conexión JDBC operativa contra SQL Server (`TravelGodDB`) con consultas y reportes funcionales.
-- **Avance 3:** Implementación del núcleo adaptativo con contrato `Strategy<I, O>`, dos estrategias en Java (`EstrategiaRapida`, `EstrategiaSegura`) y una en Scala 3 (`EstrategiaPrecisa`), selección dinámica por 2 métricas y 2 reglas mediante Java Reflection (`SelectorAdaptativo` y `CargadorEstrategiaReflection`), integración en `MenuProcesos` y pruebas de los 3 escenarios en JUnit 5 (`src/test/java`).
-- **Próximo paso:** Revisión de entregables adicionales solicitados por la rúbrica (documentación técnica, diagramas y archivos de soporte del proyecto) y verificación final.
+- **Avance 3:** Implementación del núcleo adaptativo con contrato `Strategy<I, O>`, dos estrategias en Java (`EstrategiaRapida`, `EstrategiaSegura`) y una en Scala 3 (`EstrategiaPrecisa`), selección dinámica por 2 métricas y 2 reglas mediante Java Reflection (`SelectorAdaptativo` y `CargadorEstrategiaReflection`) e integración en `MenuProcesos`.
+- **Avance 4:** Implementación y verificación exitosa de pruebas unitarias y de integración con JUnit 5 (`SelectorAdaptativoTest` e `IntegracionAdaptativaTest`) en `src/test/java/` mediante Surefire (`BUILD SUCCESS`, `0` fallos).
+- **Próximo paso:** Revisión final de entregables adicionales solicitados por la rúbrica y cierre del repositorio.
