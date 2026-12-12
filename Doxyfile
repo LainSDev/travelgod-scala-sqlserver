@@ -1,0 +1,14 @@
+PROJECT_NAME           = "TravelGod"
+PROJECT_BRIEF          = "Sistema de Gestión de Agencia de Viajes (Java, Scala 3 y SQL Server)"
+OUTPUT_DIRECTORY       = docs/doxygen
+OUTPUT_LANGUAGE        = Spanish
+INPUT_ENCODING         = UTF-8
+INPUT                  = README.md src/main/java src/test/java
+RECURSIVE              = YES
+FILE_PATTERNS          = *.java *.scala *.md
+EXCLUDE_PATTERNS       = */target/*
+EXTRACT_ALL            = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+CLASS_DIAGRAMS         = YES
