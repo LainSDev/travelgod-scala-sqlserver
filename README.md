@@ -1,6 +1,6 @@
 # TravelGod — Sistema de Gestión de Agencia de Viajes (Java, Scala y SQL Server)
 
-Aplicación de gestión para `travelgod` (categorías, clientes, paquetes, reservas, pagos y usuarios), evolucionada desde un proyecto Ant a Maven integrando **Scala 3.3.4**, pruebas con **JUnit 5** y persistencia relacional en **SQL Server** vía JDBC.
+Aplicación de gestión para `travelgod` (categorías, clientes, paquetes, reservas, pagos y usuarios), evolucionada desde un proyecto Ant a Maven integrando **Scala 3.3.4**, un **núcleo adaptativo con Java Reflection**, pruebas con **JUnit 5** y persistencia relacional en **SQL Server** vía JDBC.
 
 ## Tecnologías y versiones fijadas
 - **JDK:** Java 21 / 24 (compilación conjunta con bytecode objetivo `release 21`)
@@ -14,10 +14,14 @@ Aplicación de gestión para `travelgod` (categorías, clientes, paquetes, reser
 - `src/main/java/travelgod/modelo/`: entidades de dominio en Scala 3 (`Categoria.scala`, `Cliente.scala`, `Pago.scala`, `Paquete.scala`, `Reserva.scala`, `Usuario.scala`).
 - `src/main/java/travelgod/conexion/`: gestión de conexión JDBC (`ConexionSQLServer.java`).
 - `src/main/java/travelgod/DAO/`: acceso a datos y operaciones CRUD contra SQL Server.
-- `src/main/java/travelgod/vista/`: menús interactivos por módulo (`MenuPrincipal`, `MenuMantenimiento`, `MenuProcesos`, `MenuReportes`).
+- `src/main/java/travelgod/vista/`: menús interactivos por módulo (`MenuPrincipal`, `MenuMantenimiento`, `MenuProcesos` con cotización/simulación adaptativa y reserva dinámica, `MenuReportes`).
 - `src/main/java/travelgod/util/`: validadores y utilidades de consola.
+- `src/main/java/travelgod/adaptativo/api/`: contrato `Strategy<I, O>`, `ContextoAdaptacion` y `ResultadoEstrategia`.
+- `src/main/java/travelgod/adaptativo/core/`: selector con 2 métricas y 2 reglas (`SelectorAdaptativo.java`) y cargador dinámico con Java Reflection (`CargadorEstrategiaReflection.java`).
+- `src/main/java/travelgod/adaptativo/plugins/java/`: estrategias en Java (`EstrategiaRapida.java`, `EstrategiaSegura.java`).
+- `src/main/java/travelgod/adaptativo/plugins/scala/`: estrategia en Scala 3 (`EstrategiaPrecisa.scala`).
 - `src/main/resources/`: plantilla de configuración (`config.properties.example`). `config.properties` está ignorado en Git para proteger credenciales locales.
-- `src/test/java/`: pruebas unitarias con JUnit 5.
+- `src/test/java/`: pruebas unitarias con JUnit 5 (`travelgod/adaptativo/SelectorAdaptativoTest.java` cubriendo los 3 escenarios).
 - `.env.example`: plantilla de variables de entorno sin credenciales reales (`.env` está ignorado en Git).
 - `db/`: esquema de base de datos (`schema.sql`) para crear tablas y datos de prueba en SQL Server.
 
@@ -33,8 +37,8 @@ Aplicación de gestión para `travelgod` (categorías, clientes, paquetes, reser
      db.password=TU_CONTRASEÑA
      ```
    - Si utilizas variables de entorno, copia `.env.example` como `.env` y completa los valores correspondientes sin subir `.env` al repositorio.
-3. **Compilar y ejecutar:**
-   - Desde NetBeans: abre el proyecto, ejecuta **Clean and Build** y corre `Principal.java`.
+3. **Compilar, probar y ejecutar:**
+   - Desde NetBeans: abre el proyecto, ejecuta **Clean and Build**, **Test** para correr JUnit 5 y ejecuta `Principal.java`.
    - Desde consola:
      ```bash
      mvn clean compile
@@ -45,4 +49,5 @@ Aplicación de gestión para `travelgod` (categorías, clientes, paquetes, reser
 ## Registro de avances
 - **Avance 1:** Migración inicial de Ant a Maven, reorganización de paquetes `travelgod.*` y preparación del entorno híbrido Java + Scala.
 - **Avance 2:** Configuración de compilación conjunta (`scala-maven-plugin` con Scala 3.3.4 y `release 21`), validación de login y conexión JDBC operativa contra SQL Server (`TravelGodDB`) con consultas y reportes funcionales.
-- **Próximo paso (Avance 3):** Integración del núcleo adaptativo con contrato `Strategy<I, O>`, implementaciones intercambiables en Java y Scala, selección dinámica mediante Java Reflection y batería de pruebas en JUnit 5.
+- **Avance 3:** Implementación del núcleo adaptativo con contrato `Strategy<I, O>`, dos estrategias en Java (`EstrategiaRapida`, `EstrategiaSegura`) y una en Scala 3 (`EstrategiaPrecisa`), selección dinámica por 2 métricas y 2 reglas mediante Java Reflection (`SelectorAdaptativo` y `CargadorEstrategiaReflection`), integración en `MenuProcesos` y pruebas de los 3 escenarios en JUnit 5 (`src/test/java`).
+- **Próximo paso:** Revisión de entregables adicionales solicitados por la rúbrica (documentación técnica, diagramas y archivos de soporte del proyecto) y verificación final.
